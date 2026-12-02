@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquivo Confidencial</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: #eee;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid #651313;
+  padding: 30px 20px;
+  text-align: center;
+  background: #101010;
+  box-shadow: 0 0 30px #33000055;
+}
+
+.tag {
+  color: #d32b2b;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 27px;
+  letter-spacing: 3px;
+  margin: 30px 0 10px;
+}
+
+.line {
+  height: 1px;
+  background: #661515;
+  margin: 25px 0;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 30px 0;
+}
+
+.number {
+  color: #e23b3b;
+  font-size: clamp(25px, 8vw, 38px);
+  font-weight: bold;
+}
+
+.unit {
+  color: #888;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.warning {
+  color: #a52828;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.footer {
+  color: #555;
+  font-size: 10px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="tag">● DOCUMENTO RESTRITO</div>
+
+  <h1>ARQUIVO CONFIDENCIAL</h1>
+
+  <div class="subtitle">
+    UMA TRANSMISSÃO FOI INTERCEPTADA
+  </div>
+
+  <div class="line"></div>
+
+  <div class="subtitle">
+    TEMPO RESTANTE ATÉ O EVENTO
+  </div>
+
+  <div class="timer">
+    <div>
+      <div class="number" id="days">00</div>
+      <div class="unit">DIAS</div>
+    </div>
+    <div>
+      <div class="number" id="hours">00</div>
+      <div class="unit">HORAS</div>
+    </div>
+    <div>
+      <div class="number" id="minutes">00</div>
+      <div class="unit">MINUTOS</div>
+    </div>
+    <div>
+      <div class="number" id="seconds">00</div>
+      <div class="unit">SEGUNDOS</div>
+    </div>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="warning" id="status">
+    AGUARDANDO O MOMENTO...
+  </div>
+
+  <div class="footer">
+    LOCALIZAÇÃO: JOÃO PINHEIRO - MG<br>
+    CLASSIFICAÇÃO: CONFIDENCIAL<br><br>
+    NEM TUDO É O QUE PARECE.
+  </div>
+
+</div>
+
+<script>
+const destino = new Date("2026-12-26T15:00:00-03:00").getTime();
+
+function atualizar() {
+  const agora = Date.now();
+  const diferenca = destino - agora;
+
+  if (diferenca <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    document.getElementById("status").textContent =
+      "EVENTO INICIADO. O DESTINO FOI ALCANÇADO.";
+    return;
+  }
+
+  const dias = Math.floor(diferenca / 86400000);
+  const horas = Math.floor((diferenca % 86400000) / 3600000);
+  const minutos = Math.floor((diferenca % 3600000) / 60000);
+  const segundos = Math.floor((diferenca % 60000) / 1000);
+
+  document.getElementById("days").textContent = String(dias).padStart(2, "0");
+  document.getElementById("hours").textContent = String(horas).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutos).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(segundos).padStart(2, "0");
+}
+
+atualizar();
+setInterval(atualizar, 1000);
+</script>
+
+</body>
+  </html>
+  
